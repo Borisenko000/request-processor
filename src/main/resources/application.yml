@@ -1,0 +1,24 @@
+server:
+  port: 8484
+
+spring:
+  application:
+    name: request-processor
+
+  datasource:
+    url: jdbc:postgresql://localhost:5430/outbox_db
+    username: polina
+    password: polina
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9091
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all

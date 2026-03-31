@@ -17,11 +17,10 @@ public class GlobalExceptionHandler {
             IllegalArgumentException.class,
             MissingServletRequestParameterException.class
     })
-    public ResponseEntity<HttpErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex) {
+    public ResponseEntity<HttpErrorResponse> handleIllegalArgumentException(Exception ex) {
 
         HttpErrorResponse httpErrorResponse = new HttpErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
-                ex,
                 ex.getMessage()
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(httpErrorResponse);
@@ -32,7 +31,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<HttpErrorResponse> handleEntityNotFoundException(EntityNotFoundException ex) {
         HttpErrorResponse httpErrorResponse = new HttpErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
-                ex,
                 ex.getMessage()
         );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(httpErrorResponse);
@@ -42,7 +40,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<HttpErrorResponse> handleGeneralException(Exception ex) {
         HttpErrorResponse httpErrorResponse = new HttpErrorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                ex,
                 ex.getMessage()
         );
         return  ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(httpErrorResponse);

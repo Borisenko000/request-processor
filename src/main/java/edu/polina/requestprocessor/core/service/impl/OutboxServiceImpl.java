@@ -5,6 +5,7 @@ import edu.polina.requestprocessor.api.response.ResponseDTO;
 import edu.polina.requestprocessor.core.model.entity.NotificationOutbox;
 import edu.polina.requestprocessor.core.repository.NotificationOutboxRepository;
 import edu.polina.requestprocessor.core.service.OutboxService;
+import edu.polina.requestprocessor.core.service.StrategyService;
 import edu.polina.requestprocessor.core.strategy.NotificationStrategy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +22,7 @@ public class OutboxServiceImpl implements OutboxService {
 
     private final NotificationOutboxRepository repository;
 
-    private final StrategyServiceImpl strategyService;
+    private final StrategyService strategyService;
 
     @Override
     @Transactional

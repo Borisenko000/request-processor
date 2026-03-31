@@ -11,7 +11,5 @@ import lombok.Setter;
 @AllArgsConstructor
 public class HttpErrorResponse {
     int httpStatus;
-    Exception ex;
     String message;
-
 }
